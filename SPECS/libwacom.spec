@@ -2,7 +2,7 @@
 
 Name:           libwacom
 Version:        0.8
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
 
@@ -79,6 +79,12 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_datadir}/libwacom/layouts/*.svg
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.8-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.8-2
+- Mass rebuild 2013-12-27
+
 * Mon Oct 07 2013 Peter Hutterer <peter.hutterer@redhat.com> 0.8-1
 - libwacom 0.8 (#1018428)
 
