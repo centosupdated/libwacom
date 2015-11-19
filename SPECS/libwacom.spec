@@ -1,8 +1,8 @@
 %global udevdir %(pkg-config --variable=udevdir udev)
 
 Name:           libwacom
-Version:        0.8
-Release:        3%{?dist}
+Version:        0.12
+Release:        1%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
 
@@ -11,7 +11,6 @@ License:        MIT
 URL:            http://linuxwacom.sourceforge.net
 
 Source0:        http://prdownloads.sourceforge.net/linuxwacom/%{name}/%{name}-%{version}.tar.bz2
-Source1:        libwacom.rules
 
 BuildRequires:  autoconf automake libtool doxygen
 BuildRequires:  glib2-devel libgudev1-devel
@@ -48,7 +47,10 @@ make %{?_smp_mflags}
 %install
 make install DESTDIR=%{buildroot} INSTALL="install -p"
 install -d ${RPM_BUILD_ROOT}/%{udevdir}/rules.d
-install -p -m 644 %SOURCE1 ${RPM_BUILD_ROOT}/%{udevdir}/rules.d/65-libwacom.rules
+# auto-generate the udev rule from the database entries
+pushd tools
+./generate-udev-rules > ${RPM_BUILD_ROOT}/%{udevdir}/rules.d/65-libwacom.rules
+popd
 
 # We intentionally don't ship *.la files
 rm -f %{buildroot}%{_libdir}/*.la
@@ -79,6 +81,9 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_datadir}/libwacom/layouts/*.svg
 
 %changelog
+* Mon Apr 20 2015 Peter Hutterer <peter.hutterer@redhat.com> 0.12-1
+- Merge libwacom 0.12 from F22 (#1194848)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.8-3
 - Mass rebuild 2014-01-24
 
