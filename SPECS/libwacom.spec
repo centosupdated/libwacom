@@ -1,6 +1,6 @@
 Name:           libwacom
 Version:        1.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
 
@@ -9,6 +9,13 @@ License:        MIT
 URL:            https://github.com/linuxwacom/libwacom
 
 Source0:        https://github.com/linuxwacom/libwacom/releases/download/%{name}-%{version}/%{name}-%{version}.tar.bz2
+
+# Note: this one is 13 patches in one
+Patch01:	0000-lenovo-isdv4-tablets.patch
+Patch02:        0014-test-Split-EMR-specific-stylus-tests-into-their-own-.patch
+Patch03:        0015-Introduce-WSTYLUS_MOBILE-type-for-AES-devices.patch
+Patch04:        0016-Add-multiple-AES-stylus-definitions.patch
+Patch05:        0017-Add-isdv4-aes-stylus-group-to-all-AES-sensors.patch
 
 BuildRequires:  meson gcc
 BuildRequires:  glib2-devel libgudev1-devel
@@ -87,6 +94,9 @@ install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
 %{_datadir}/libwacom/layouts/*.svg
 
 %changelog
+* Thu Jun 25 2020 Peter Hutterer <peter.hutterer@redhat.com> 1.1-3
+- Add a set of Lenovo tablets and styli (#1850319)
+
 * Thu Nov 07 2019 Peter Hutterer <peter.hutterer@redhat.com> 1.1-2
 - Conflict with older libwacom
 

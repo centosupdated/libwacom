@@ -1,0 +1,1062 @@
+From bd11d3c9b5b05f02e6307af6424cb1a1f292b555 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Thu, 10 Oct 2019 13:37:39 -0700
+Subject: [PATCH libwacom 01/17] data: Add ISDv4 51BF (Lenovo X1 Yoga 4th)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/61
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit a804a8013b47db3a5ed723da31806ff5cf7d2662)
+---
+ data/isdv4-51bf.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-51bf.tablet
+
+diff --git a/data/isdv4-51bf.tablet b/data/isdv4-51bf.tablet
+new file mode 100644
+index 0000000..258825b
+--- /dev/null
++++ b/data/isdv4-51bf.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo X1 Yoga 4th-gen
++
++[Device]
++Name=Wacom ISDv4 51BF
++ModelName=
++DeviceMatch=usb:056a:51bf
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index ff936e6..bb405ea 100644
+--- a/meson.build
++++ b/meson.build
+@@ -232,6 +232,7 @@ data_files = [
+ 	'data/isdv4-50f1.tablet',
+ 	'data/isdv4-50f8.tablet',
+ 	'data/isdv4-50fd.tablet',
++	'data/isdv4-51bf.tablet',
+ 	'data/isdv4-90.tablet',
+ 	'data/isdv4-93.tablet',
+ 	'data/isdv4-100.tablet',
+--
+2.26.2
+
+From 266251165ede72e530e0a9a4f4c0763fb0d3df6c Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Mon, 14 Oct 2019 16:21:19 -0700
+Subject: [PATCH libwacom 02/17] data: Add ISDv4 5147 (Lenovo ThinkPad X1 Yoga
+ 3rd)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/66
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 66bc8b1c80b8cc2e24f1aac5dc88fcd1ac563a71)
+---
+ data/isdv4-5147.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-5147.tablet
+
+diff --git a/data/isdv4-5147.tablet b/data/isdv4-5147.tablet
+new file mode 100644
+index 0000000..9a5a386
+--- /dev/null
++++ b/data/isdv4-5147.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo ThinkPad X1 Yoga (3rd-gen)
++
++[Device]
++Name=Wacom ISDv4 5147
++ModelName=
++DeviceMatch=usb:056a:5147
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index bb405ea..0b29588 100644
+--- a/meson.build
++++ b/meson.build
+@@ -283,6 +283,7 @@ data_files = [
+ 	'data/isdv4-5122.tablet',
+ 	'data/isdv4-5128.tablet',
+ 	'data/isdv4-5146.tablet',
++	'data/isdv4-5147.tablet',
+ 	'data/isdv4-5150.tablet',
+ 	'data/isdv4-5157.tablet',
+ 	'data/isdv4-5158.tablet',
+--
+2.26.2
+
+From 8270582e2463ccea3ea7f947bed62a7eea3da2bb Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Wed, 23 Oct 2019 10:15:50 -0700
+Subject: [PATCH libwacom 03/17] data: Add ISDv4 50EF (Lenovo YOGA 720-13IKB)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/68
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit dfb1cad033ddfbcd54b528ef081a73043d4746d0)
+---
+ data/isdv4-50ef.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-50ef.tablet
+
+diff --git a/data/isdv4-50ef.tablet b/data/isdv4-50ef.tablet
+new file mode 100644
+index 0000000..8bd9650
+--- /dev/null
++++ b/data/isdv4-50ef.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo YOGA 720-13IKB
++
++[Device]
++Name=Wacom ISDv4 50ef
++ModelName=
++DeviceMatch=i2c:056a:50ef
++Class=ISDV4
++Width=12
++Height=6
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index 0b29588..66d5b51 100644
+--- a/meson.build
++++ b/meson.build
+@@ -229,6 +229,7 @@ data_files = [
+ 	'data/isdv4-50b8.tablet',
+ 	'data/isdv4-50db.tablet',
+ 	'data/isdv4-50e9.tablet',
++	'data/isdv4-50ef.tablet',
+ 	'data/isdv4-50f1.tablet',
+ 	'data/isdv4-50f8.tablet',
+ 	'data/isdv4-50fd.tablet',
+--
+2.26.2
+
+From 89287da3022c1ae1b37e7bd1a4578d75c3ca3aea Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Wed, 6 Nov 2019 13:28:28 -0800
+Subject: [PATCH libwacom 04/17] data: Add ISDv4 5196 (Lenovo YOGA C930-13IKB)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/69
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 5de35272773a29d61f8f4597246c37c3a2a06aff)
+---
+ data/isdv4-5196.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-5196.tablet
+
+diff --git a/data/isdv4-5196.tablet b/data/isdv4-5196.tablet
+new file mode 100644
+index 0000000..eb5e15f
+--- /dev/null
++++ b/data/isdv4-5196.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo YOGA C930-13IKB
++
++[Device]
++Name=Wacom ISDv4 5196
++ModelName=
++DeviceMatch=i2c:056a:5196
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index 66d5b51..dd9c8ed 100644
+--- a/meson.build
++++ b/meson.build
+@@ -289,6 +289,7 @@ data_files = [
+ 	'data/isdv4-5157.tablet',
+ 	'data/isdv4-5158.tablet',
+ 	'data/isdv4-5169.tablet',
++	'data/isdv4-5196.tablet',
+ 	'data/isdv4-e2.tablet',
+ 	'data/isdv4-e3.tablet',
+ 	'data/isdv4-e5.tablet',
+--
+2.26.2
+
+From f5941dc6977d35b37e2e903a6afa3a248376c1a5 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Mon, 18 Nov 2019 13:41:31 -0800
+Subject: [PATCH libwacom 05/17] data: Add ISDv4 51E2 (Lenovo Yoga C940-14IIL)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/71
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit bcc1ea808756f848c165fa8b128bb6e709418ec7)
+---
+ data/isdv4-51e2.tablet | 16 ++++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 17 insertions(+)
+ create mode 100644 data/isdv4-51e2.tablet
+
+diff --git a/data/isdv4-51e2.tablet b/data/isdv4-51e2.tablet
+new file mode 100644
+index 0000000..363546a
+--- /dev/null
++++ b/data/isdv4-51e2.tablet
+@@ -0,0 +1,16 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo Yoga C940-14IIL
++# https://github.com/linuxwacom/wacom-hid-descriptors/issues/71
++
++[Device]
++Name=Wacom ISDv4 51E2
++ModelName=
++DeviceMatch=i2c:056a:51e2
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index dd9c8ed..154d4ca 100644
+--- a/meson.build
++++ b/meson.build
+@@ -234,6 +234,7 @@ data_files = [
+ 	'data/isdv4-50f8.tablet',
+ 	'data/isdv4-50fd.tablet',
+ 	'data/isdv4-51bf.tablet',
++	'data/isdv4-51e2.tablet',
+ 	'data/isdv4-90.tablet',
+ 	'data/isdv4-93.tablet',
+ 	'data/isdv4-100.tablet',
+--
+2.26.2
+
+From 33db07d430f15883d0aa1943f7eaa24105967022 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Mon, 2 Dec 2019 14:25:02 -0800
+Subject: [PATCH libwacom 06/17] data: Add ISDv4 51BE (Lenovo X1 Yoga 4th)
+
+Second known PID for this tablet PC model.
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/61
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 3af58f5cf68b9c637fb78d45775ba5dd51a31951)
+---
+ data/isdv4-51be.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-51be.tablet
+
+diff --git a/data/isdv4-51be.tablet b/data/isdv4-51be.tablet
+new file mode 100644
+index 0000000..c783a21
+--- /dev/null
++++ b/data/isdv4-51be.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo X1 Yoga 4th-gen
++
++[Device]
++Name=Wacom ISDv4 51BE
++ModelName=
++DeviceMatch=usb:056a:51be
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index 154d4ca..16c738c 100644
+--- a/meson.build
++++ b/meson.build
+@@ -233,6 +233,7 @@ data_files = [
+ 	'data/isdv4-50f1.tablet',
+ 	'data/isdv4-50f8.tablet',
+ 	'data/isdv4-50fd.tablet',
++	'data/isdv4-51be.tablet',
+ 	'data/isdv4-51bf.tablet',
+ 	'data/isdv4-51e2.tablet',
+ 	'data/isdv4-90.tablet',
+--
+2.26.2
+
+From fdff79d18debec4882257ebde60c854da6896196 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Mon, 9 Dec 2019 10:19:20 -0800
+Subject: [PATCH libwacom 07/17] data: Add ISDv4 51AF (Lenovo ThinkPad X390
+ Yoga)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/72
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit e25c9072e5a24075371eaa4073e7be41fe5622c3)
+---
+ data/isdv4-51af.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-51af.tablet
+
+diff --git a/data/isdv4-51af.tablet b/data/isdv4-51af.tablet
+new file mode 100644
+index 0000000..fff3af8
+--- /dev/null
++++ b/data/isdv4-51af.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo ThinkPad X390 Yoga
++
++[Device]
++Name=Wacom ISDv4 51af
++ModelName=
++DeviceMatch=usb:056a:51af
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index 16c738c..b5dbc43 100644
+--- a/meson.build
++++ b/meson.build
+@@ -233,6 +233,7 @@ data_files = [
+ 	'data/isdv4-50f1.tablet',
+ 	'data/isdv4-50f8.tablet',
+ 	'data/isdv4-50fd.tablet',
++	'data/isdv4-51af.tablet',
+ 	'data/isdv4-51be.tablet',
+ 	'data/isdv4-51bf.tablet',
+ 	'data/isdv4-51e2.tablet',
+--
+2.26.2
+
+From 3c79c9c3e42c0a54bb51b4260fd25665ca0d7dd8 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Mon, 9 Dec 2019 10:00:27 -0800
+Subject: [PATCH libwacom 08/17] data: Add ISDv4 51C4 (Lenovo IdeaPad
+ FLEX-14API)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/74
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 4e8daf4ad784ee2fba768b1292eca1290a350c8a)
+---
+ data/isdv4-51c4.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-51c4.tablet
+
+diff --git a/data/isdv4-51c4.tablet b/data/isdv4-51c4.tablet
+new file mode 100644
+index 0000000..2fa1bca
+--- /dev/null
++++ b/data/isdv4-51c4.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo IdeaPad FLEX-14API
++
++[Device]
++Name=Wacom ISDv4 51C4
++ModelName=
++DeviceMatch=i2c:056a:51c4
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index b5dbc43..a7b2bc0 100644
+--- a/meson.build
++++ b/meson.build
+@@ -236,6 +236,7 @@ data_files = [
+ 	'data/isdv4-51af.tablet',
+ 	'data/isdv4-51be.tablet',
+ 	'data/isdv4-51bf.tablet',
++	'data/isdv4-51c4.tablet',
+ 	'data/isdv4-51e2.tablet',
+ 	'data/isdv4-90.tablet',
+ 	'data/isdv4-93.tablet',
+--
+2.26.2
+
+From a14e3ee23fe472ad67fc864079ec49cc62b20c0d Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Thu, 13 Feb 2020 17:58:54 -0800
+Subject: [PATCH libwacom 09/17] data: Add ISDv4 51F5 (Lenovo ThinkPad L13
+ Yoga)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/83
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 4d122f5441bf994265a575490612002dae857ac0)
+---
+ data/isdv4-51f5.tablet | 16 ++++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 17 insertions(+)
+ create mode 100644 data/isdv4-51f5.tablet
+
+diff --git a/data/isdv4-51f5.tablet b/data/isdv4-51f5.tablet
+new file mode 100644
+index 0000000..a8205bb
+--- /dev/null
++++ b/data/isdv4-51f5.tablet
+@@ -0,0 +1,16 @@
++# this is for the Wacom pen + touchscreen as found in the ThinkPad L13 Yoga
++# https://github.com/linuxwacom/wacom-hid-descriptors/issues/83
++
++[Device]
++Name=Wacom ISDv4 F1F5
++ModelName=
++DeviceMatch=usb:056a:51f5
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index a7b2bc0..30c49a0 100644
+--- a/meson.build
++++ b/meson.build
+@@ -238,6 +238,7 @@ data_files = [
+ 	'data/isdv4-51bf.tablet',
+ 	'data/isdv4-51c4.tablet',
+ 	'data/isdv4-51e2.tablet',
++	'data/isdv4-51f5.tablet',
+ 	'data/isdv4-90.tablet',
+ 	'data/isdv4-93.tablet',
+ 	'data/isdv4-100.tablet',
+--
+2.26.2
+
+From bf396f155a0a349074a2d10dec75d7994244777c Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Fri, 7 Feb 2020 15:10:56 -0800
+Subject: [PATCH libwacom 10/17] data: Add ISDv4 51B8 (Lenovo ThinkPad X1 Yoga
+ 4th)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/76
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 853c1f5970ec979176f91c10da84a06dd34c62b4)
+---
+ data/isdv4-51b8.tablet | 15 +++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 data/isdv4-51b8.tablet
+
+diff --git a/data/isdv4-51b8.tablet b/data/isdv4-51b8.tablet
+new file mode 100644
+index 0000000..fb06081
+--- /dev/null
++++ b/data/isdv4-51b8.tablet
+@@ -0,0 +1,15 @@
++# this is for the Wacom pen + touchscreen as found in the Lenovo X1 Yoga 4th-gen
++
++[Device]
++Name=Wacom ISDv4 51B8
++ModelName=
++DeviceMatch=usb:056a:51b8
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index 30c49a0..15acf35 100644
+--- a/meson.build
++++ b/meson.build
+@@ -234,6 +234,7 @@ data_files = [
+ 	'data/isdv4-50f8.tablet',
+ 	'data/isdv4-50fd.tablet',
+ 	'data/isdv4-51af.tablet',
++	'data/isdv4-51b8.tablet',
+ 	'data/isdv4-51be.tablet',
+ 	'data/isdv4-51bf.tablet',
+ 	'data/isdv4-51c4.tablet',
+--
+2.26.2
+
+From 01b5fefc73f2601e5096ae196b92eca6b305ea81 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Thu, 12 Mar 2020 10:41:04 -0700
+Subject: [PATCH libwacom 11/17] data: Add several new Lenovo PIDs
+
+Received information through private bug reports about several new Lenovo
+PIDs that were requested for addition.
+
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 8f09492b262fd5b6c7795edf9555eb67d9bd8392)
+---
+ data/isdv4-51b0.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51b1.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51b2.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51b3.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51b6.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51b7.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51b9.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51ba.tablet | 17 +++++++++++++++++
+ data/isdv4-51bb.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51bc.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-51bd.tablet | 17 +++++++++++++++++
+ data/isdv4-521f.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-5221.tablet | 22 ++++++++++++++++++++++
+ data/isdv4-5222.tablet | 22 ++++++++++++++++++++++
+ meson.build            | 14 ++++++++++++++
+ 15 files changed, 312 insertions(+)
+ create mode 100644 data/isdv4-51b0.tablet
+ create mode 100644 data/isdv4-51b1.tablet
+ create mode 100644 data/isdv4-51b2.tablet
+ create mode 100644 data/isdv4-51b3.tablet
+ create mode 100644 data/isdv4-51b6.tablet
+ create mode 100644 data/isdv4-51b7.tablet
+ create mode 100644 data/isdv4-51b9.tablet
+ create mode 100644 data/isdv4-51ba.tablet
+ create mode 100644 data/isdv4-51bb.tablet
+ create mode 100644 data/isdv4-51bc.tablet
+ create mode 100644 data/isdv4-51bd.tablet
+ create mode 100644 data/isdv4-521f.tablet
+ create mode 100644 data/isdv4-5221.tablet
+ create mode 100644 data/isdv4-5222.tablet
+
+diff --git a/data/isdv4-51b0.tablet b/data/isdv4-51b0.tablet
+new file mode 100644
+index 0000000..2cdf321
+--- /dev/null
++++ b/data/isdv4-51b0.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X13 Yoga
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.wym3nbQqZN
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51B0
++ModelName=
++DeviceMatch=usb:056A:51B0
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51b1.tablet b/data/isdv4-51b1.tablet
+new file mode 100644
+index 0000000..557b165
+--- /dev/null
++++ b/data/isdv4-51b1.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X13 Yoga
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.F0GO4PAS9O
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51B1
++ModelName=
++DeviceMatch=usb:056A:51B1
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51b2.tablet b/data/isdv4-51b2.tablet
+new file mode 100644
+index 0000000..0f3e7b1
+--- /dev/null
++++ b/data/isdv4-51b2.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X13 Yoga
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.wFZ9uMfoYf
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51B2
++ModelName=
++DeviceMatch=usb:056A:51B2
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51b3.tablet b/data/isdv4-51b3.tablet
+new file mode 100644
+index 0000000..4a1aab1
+--- /dev/null
++++ b/data/isdv4-51b3.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X13 Yoga
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.JMUwt4E2Wq
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51B3
++ModelName=
++DeviceMatch=usb:056A:51B3
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51b6.tablet b/data/isdv4-51b6.tablet
+new file mode 100644
+index 0000000..ff2ffd7
+--- /dev/null
++++ b/data/isdv4-51b6.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X1 Carbon 7th
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 30937 x 17402 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.soRAtaSZMv
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51B6
++ModelName=
++DeviceMatch=usb:056A:51B6
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51b7.tablet b/data/isdv4-51b7.tablet
+new file mode 100644
+index 0000000..93f5450
+--- /dev/null
++++ b/data/isdv4-51b7.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X1 Yoga 4th
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 30935 x 17401 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.6qw5zSXxSq
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51B7
++ModelName=
++DeviceMatch=usb:056A:51B7
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51b9.tablet b/data/isdv4-51b9.tablet
+new file mode 100644
+index 0000000..e977672
+--- /dev/null
++++ b/data/isdv4-51b9.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 30927 x 17397 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.pijIZAvdWl
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51B9
++ModelName=
++DeviceMatch=usb:056A:51B9
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51ba.tablet b/data/isdv4-51ba.tablet
+new file mode 100644
+index 0000000..20a6deb
+--- /dev/null
++++ b/data/isdv4-51ba.tablet
+@@ -0,0 +1,17 @@
++# Lenovo
++# Known PID, but unknown details (assume similar to other private
++# reports received at the same time: e.g. isdv4-51BB.tablet)
++
++[Device]
++Name=ISDv4 51BA
++ModelName=
++DeviceMatch=usb:056A:51BA
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51bb.tablet b/data/isdv4-51bb.tablet
+new file mode 100644
+index 0000000..2e5c848
+--- /dev/null
++++ b/data/isdv4-51bb.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X1 Yoga 4th
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 30931 x 17399 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.LoFm5ZeX4S
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51BB
++ModelName=
++DeviceMatch=usb:056A:51BB
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51bc.tablet b/data/isdv4-51bc.tablet
+new file mode 100644
+index 0000000..fddd9fb
+--- /dev/null
++++ b/data/isdv4-51bc.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X1 Yoga 4th
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 30937 x 17402 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.4mulKviG5U
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 51BC
++ModelName=
++DeviceMatch=usb:056A:51BC
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-51bd.tablet b/data/isdv4-51bd.tablet
+new file mode 100644
+index 0000000..6d16649
+--- /dev/null
++++ b/data/isdv4-51bd.tablet
+@@ -0,0 +1,17 @@
++# Lenovo
++# Known PID, but unknown details (assume similar to other private
++# reports received at the same time: e.g. isdv4-51BB.tablet)
++
++[Device]
++Name=ISDv4 51BD
++ModelName=
++DeviceMatch=usb:056A:51BD
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-521f.tablet b/data/isdv4-521f.tablet
+new file mode 100644
+index 0000000..91afd3d
+--- /dev/null
++++ b/data/isdv4-521f.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X13 Yoga
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.9s9w22c3OD
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 521F
++ModelName=
++DeviceMatch=usb:056A:521F
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-5221.tablet b/data/isdv4-5221.tablet
+new file mode 100644
+index 0000000..b70300d
+--- /dev/null
++++ b/data/isdv4-5221.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X13 Yoga
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.z6KU8DWk8L
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 5221
++ModelName=
++DeviceMatch=usb:056A:5221
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/data/isdv4-5222.tablet b/data/isdv4-5222.tablet
+new file mode 100644
+index 0000000..b303327
+--- /dev/null
++++ b/data/isdv4-5222.tablet
+@@ -0,0 +1,22 @@
++# Lenovo ThinkPad X13 Yoga
++# Sensor Type: AES
++# Features: Touch (Integrated), Tilt
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.yxQueczf1R
++# https://github.com/linuxwacom/wacom-hid-descriptors/
++#
++
++[Device]
++Name=ISDv4 5222
++ModelName=
++DeviceMatch=usb:056A:5222
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index 15acf35..e65f7c6 100644
+--- a/meson.build
++++ b/meson.build
+@@ -234,7 +234,18 @@ data_files = [
+ 	'data/isdv4-50f8.tablet',
+ 	'data/isdv4-50fd.tablet',
+ 	'data/isdv4-51af.tablet',
++	'data/isdv4-51b0.tablet',
++	'data/isdv4-51b1.tablet',
++	'data/isdv4-51b2.tablet',
++	'data/isdv4-51b3.tablet',
++	'data/isdv4-51b6.tablet',
++	'data/isdv4-51b7.tablet',
+ 	'data/isdv4-51b8.tablet',
++	'data/isdv4-51b9.tablet',
++	'data/isdv4-51ba.tablet',
++	'data/isdv4-51bb.tablet',
++	'data/isdv4-51bc.tablet',
++	'data/isdv4-51bd.tablet',
+ 	'data/isdv4-51be.tablet',
+ 	'data/isdv4-51bf.tablet',
+ 	'data/isdv4-51c4.tablet',
+@@ -263,6 +274,7 @@ data_files = [
+ 	'data/isdv4-515a.tablet',
+ 	'data/isdv4-516b.tablet',
+ 	'data/isdv4-517d.tablet',
++	'data/isdv4-521f.tablet',
+ 	'data/isdv4-4004.tablet',
+ 	'data/isdv4-4800.tablet',
+ 	'data/isdv4-4806.tablet',
+@@ -296,6 +308,8 @@ data_files = [
+ 	'data/isdv4-5158.tablet',
+ 	'data/isdv4-5169.tablet',
+ 	'data/isdv4-5196.tablet',
++	'data/isdv4-5221.tablet',
++	'data/isdv4-5222.tablet',
+ 	'data/isdv4-e2.tablet',
+ 	'data/isdv4-e3.tablet',
+ 	'data/isdv4-e5.tablet',
+--
+2.26.2
+
+From 403f93c2efadb34fd722a23a6e95e3ffea20a302 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Mon, 23 Mar 2020 12:06:48 -0700
+Subject: [PATCH libwacom 12/17] data: Add ISDv4 509f (Lenovo ThinkPad Yoga
+ 370)
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/87
+Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+(cherry picked from commit 602b596671913bfabe50db319b17c693b0c2a04c)
+---
+ data/isdv4-509f.tablet | 21 +++++++++++++++++++++
+ meson.build            |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 data/isdv4-509f.tablet
+
+diff --git a/data/isdv4-509f.tablet b/data/isdv4-509f.tablet
+new file mode 100644
+index 0000000..069f398
+--- /dev/null
++++ b/data/isdv4-509f.tablet
+@@ -0,0 +1,21 @@
++# Lenovo ThinkPad Yoga 370
++# Sensor Type: AES
++# Features: Touch (Integrated)
++# HW Resolution: 29376 x 16524 (2540 x 2540 lpi)
++#
++# Autogenerated from sysinfo.Mc7vuWOv8R
++# https://github.com/linuxwacom/wacom-hid-descriptors/issues/87#issue-584787327
++
++[Device]
++Name=ISDv4 509F
++ModelName=
++DeviceMatch=usb:056A:509F
++Class=ISDV4
++Width=12
++Height=7
++IntegratedIn=Display;System
++
++[Features]
++Stylus=true
++Touch=true
++Buttons=0
+diff --git a/meson.build b/meson.build
+index e65f7c6..a43a1a2 100644
+--- a/meson.build
++++ b/meson.build
+@@ -270,6 +270,7 @@ data_files = [
+ 	'data/isdv4-503f.tablet',
+ 	'data/isdv4-504a.tablet',
+ 	'data/isdv4-509d.tablet',
++	'data/isdv4-509f.tablet',
+ 	'data/isdv4-513b.tablet',
+ 	'data/isdv4-515a.tablet',
+ 	'data/isdv4-516b.tablet',
+--
+2.26.2
+
+From 7e51593fda6cc29802e82793d2c9b8175d807984 Mon Sep 17 00:00:00 2001
+From: Jason Gerecke <killertofu@gmail.com>
+Date: Tue, 24 Mar 2020 07:19:53 -0700
+Subject: [PATCH libwacom 13/17] data: Fix ISDv4 5044
+
+Fix the incorrect width. Sensor is 27648 units wide with a resolution
+of 2540 lpi.
+
+Ref: https://github.com/linuxwacom/wacom-hid-descriptors/issues/88
+(cherry picked from commit f9555c1f98453f6734991c614e8c74486e24e26a)
+---
+ data/isdv4-5044.tablet | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/data/isdv4-5044.tablet b/data/isdv4-5044.tablet
+index 0a9551c..7079ca3 100644
+--- a/data/isdv4-5044.tablet
++++ b/data/isdv4-5044.tablet
+@@ -8,7 +8,7 @@ Name=Wacom ISDv4 5044
+ ModelName=
+ DeviceMatch=usb:056a:5044
+ Class=ISDV4
+-Width=10
++Width=11
+ Height=6
+ IntegratedIn=Display;System
+
+--
+2.26.2
