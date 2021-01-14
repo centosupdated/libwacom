@@ -1,6 +1,6 @@
 Name:           libwacom
 Version:        1.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
 
@@ -9,6 +9,12 @@ License:        MIT
 URL:            https://github.com/linuxwacom/libwacom
 
 Source0:        https://github.com/linuxwacom/libwacom/releases/download/%{name}-%{version}/%{name}-%{version}.tar.bz2
+
+Patch001:	0001-data-Add-ISDv4-51c7-Lenovo-IdeaPad-FLEX-14API-304.patch
+Patch002:	0002-data-Add-enovo-IdeaPad-Flex-5-14ARE05-ISDv4-5215.patch
+Patch003:	0003-data-Add-ISDv4-51e9-Lenovo-ThinkPad-P15-Gen-1-325.patch
+Patch004:	0004-data-Add-ISDv4-5202-Lenovo-YOGA-C640-13IML-322.patch
+Patch005:	0005-data-Add-Lenovo-X1-Yoga-3-Generation-ISDv4-5148-320.patch
 
 BuildRequires:  meson gcc
 BuildRequires:  glib2-devel libgudev1-devel
@@ -86,6 +92,9 @@ install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
 %{_datadir}/libwacom/layouts/*.svg
 
 %changelog
+* Wed Jan 13 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.6-2
+- Add Lenovo tablet files from upstream (#1914411)
+
 * Tue Nov 03 2020 Peter Hutterer <peter.hutterer@redhat.com> 1.6-1
 - libwacom 1.6 (#1878160)
 
