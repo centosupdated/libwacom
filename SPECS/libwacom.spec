@@ -1,6 +1,6 @@
 Name:           libwacom
-Version:        1.1
-Release:        3%{?dist}
+Version:        1.6
+Release:        2%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
 
@@ -10,12 +10,11 @@ URL:            https://github.com/linuxwacom/libwacom
 
 Source0:        https://github.com/linuxwacom/libwacom/releases/download/%{name}-%{version}/%{name}-%{version}.tar.bz2
 
-# Note: this one is 13 patches in one
-Patch01:	0000-lenovo-isdv4-tablets.patch
-Patch02:        0014-test-Split-EMR-specific-stylus-tests-into-their-own-.patch
-Patch03:        0015-Introduce-WSTYLUS_MOBILE-type-for-AES-devices.patch
-Patch04:        0016-Add-multiple-AES-stylus-definitions.patch
-Patch05:        0017-Add-isdv4-aes-stylus-group-to-all-AES-sensors.patch
+Patch001:	0001-data-Add-ISDv4-51c7-Lenovo-IdeaPad-FLEX-14API-304.patch
+Patch002:	0002-data-Add-enovo-IdeaPad-Flex-5-14ARE05-ISDv4-5215.patch
+Patch003:	0003-data-Add-ISDv4-51e9-Lenovo-ThinkPad-P15-Gen-1-325.patch
+Patch004:	0004-data-Add-ISDv4-5202-Lenovo-YOGA-C640-13IML-322.patch
+Patch005:	0005-data-Add-Lenovo-X1-Yoga-3-Generation-ISDv4-5148-320.patch
 
 BuildRequires:  meson gcc
 BuildRequires:  glib2-devel libgudev1-devel
@@ -56,14 +55,12 @@ Tablet information client library library data files.
 %autosetup -S git
 
 %build
-%meson -Dtests=true
+%meson -Dtests=enabled -Ddocumentation=disabled
 %meson_build
 
 %install
 %meson_install
 install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
-# auto-generate the udev rule from the database entries
-%_vpath_builddir/generate-udev-rules > ${RPM_BUILD_ROOT}/%{_udevrulesdir}/65-libwacom.rules
 
 %check
 %meson_test
@@ -87,6 +84,7 @@ install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
 %files data
 %doc COPYING
 %{_udevrulesdir}/65-libwacom.rules
+%{_udevhwdbdir}/65-libwacom.hwdb
 %dir %{_datadir}/libwacom
 %{_datadir}/libwacom/*.tablet
 %{_datadir}/libwacom/*.stylus
@@ -94,6 +92,12 @@ install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
 %{_datadir}/libwacom/layouts/*.svg
 
 %changelog
+* Wed Jan 13 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.6-2
+- Add Lenovo tablet files from upstream (#1914411)
+
+* Tue Nov 03 2020 Peter Hutterer <peter.hutterer@redhat.com> 1.6-1
+- libwacom 1.6 (#1878160)
+
 * Thu Jun 25 2020 Peter Hutterer <peter.hutterer@redhat.com> 1.1-3
 - Add a set of Lenovo tablets and styli (#1850319)
 
