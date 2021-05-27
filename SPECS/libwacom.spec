@@ -1,6 +1,6 @@
 Name:           libwacom
 Version:        1.6
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
 
@@ -15,6 +15,18 @@ Patch002:	0002-data-Add-enovo-IdeaPad-Flex-5-14ARE05-ISDv4-5215.patch
 Patch003:	0003-data-Add-ISDv4-51e9-Lenovo-ThinkPad-P15-Gen-1-325.patch
 Patch004:	0004-data-Add-ISDv4-5202-Lenovo-YOGA-C640-13IML-322.patch
 Patch005:	0005-data-Add-Lenovo-X1-Yoga-3-Generation-ISDv4-5148-320.patch
+
+Patch006:	0001-data-Add-multiple-Lenovo-ThinkPad-X1-Yoga-Gen-6-PIDs.patch
+Patch007:	0002-data-Add-ISDv4-51f9-Lenovo-ThinkPad-L13-Yoga-358.patch
+Patch008:	0003-data-Add-ISDv4-523a-Lenovo-Yoga-9-14ITL5-357.patch
+Patch009:	0004-data-Add-ISDv4-5204-Lenovo-YOGA-C640-13IML-356.patch
+Patch010:	0005-data-Add-ISDv4-5256-Lenovo-Yoga-7-15ITL5-351.patch
+Patch011:	0006-data-Add-ISDv4-5216-Lenovo-IdeaPad-Flex-5-14IIL05-35.patch
+Patch012:	0007-data-Add-ISDv4-528e-Lenovo-Yoga-6-13ARE05-346.patch
+Patch013:	0008-data-Add-ISDv4-5229-Lenovo-ThinkPad-X1-Yoga-Gen-5-34.patch
+Patch014:	0009-data-Add-Lenovo-ThinkPad-X13-Yoga-Gen-1-ISDv4-5220-3.patch
+Patch015:	0010-data-Add-ISDv4-5072-Lenovo-ThinkPad-Yoga-11e-3rd-Gen.patch
+
 
 BuildRequires:  meson gcc
 BuildRequires:  glib2-devel libgudev1-devel
@@ -92,6 +104,9 @@ install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
 %{_datadir}/libwacom/layouts/*.svg
 
 %changelog
+* Wed May 26 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.6-3
+- Add Lenovo tablet files from upstream (#1940874)
+
 * Wed Jan 13 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.6-2
 - Add Lenovo tablet files from upstream (#1914411)
 
