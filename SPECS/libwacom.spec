@@ -1,6 +1,6 @@
 Name:           libwacom
 Version:        1.6
-Release:        2.1%{?dist}
+Release:        3%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
 
@@ -104,8 +104,8 @@ install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
 %{_datadir}/libwacom/layouts/*.svg
 
 %changelog
-* Wed Jun 23 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.6-2.1
-- Add Lenovo tablet files from upstream (#1965300)
+* Wed May 26 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.6-3
+- Add Lenovo tablet files from upstream (#1940874)
 
 * Wed Jan 13 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.6-2
 - Add Lenovo tablet files from upstream (#1914411)
